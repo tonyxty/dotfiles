@@ -1,0 +1,9 @@
+[user]
+	email = tonybetalambda@gmail.com
+	name = Tony Beta Lambda
+[core]
+	autocrlf = input
+[init]
+	defaultBranch = master
+[include]
+	path = proxy.config

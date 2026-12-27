@@ -1,0 +1,40 @@
+proxy() {
+  local action="${1:-status}"
+  local -a proxy_vars=(ALL_PROXY all_proxy HTTP_PROXY http_proxy HTTPS_PROXY https_proxy)
+  local -a all_vars=("${proxy_vars[@]}" NO_PROXY no_proxy)
+  local no_proxy_val="127.0.0.1,localhost,::1"
+  local url="" state="" var="" rc=0
+
+  case "$action" in
+    socks) url="socks5h://127.0.0.1:10808" ;;
+    http)  url="http://127.0.0.1:10809" ;;
+    unset)
+      unset "${all_vars[@]}"
+      return 0
+      ;;
+    status)
+      url="${ALL_PROXY:-${HTTP_PROXY:-${HTTPS_PROXY:-}}}"
+      if [[ -z "$url" ]]; then
+        state="unset"
+        rc=1
+      else
+        case "$url" in
+          socks5*://*) state="socks" ;;
+          http*://*)  state="http" ;;
+          *)          state="custom" ;;
+        esac
+      fi
+      print -r -- "$state"
+      return "$rc"
+      ;;
+    *)
+      print -u2 -- "usage: proxy {socks|http|unset|status}"
+      return 2
+      ;;
+  esac
+
+  for var in "${proxy_vars[@]}"; do
+    typeset -gx "${var}=${url}"
+  done
+  typeset -gx "NO_PROXY=${no_proxy_val}" "no_proxy=${no_proxy_val}"
+}

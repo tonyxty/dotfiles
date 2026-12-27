@@ -1,0 +1,24 @@
+# Zsh Environment Variables
+# Sourced in ALL shells before .zshrc
+# Contains fundamental environment variables
+
+# Set ZDOTDIR to point to stowed location (e.g., $HOME/.config/zsh)
+export ZDOTDIR="$HOME/.config/zsh"
+
+# Language
+export LANG="en_US.UTF-8"
+export LC_ALL="$LANG"
+
+# Editor
+export EDITOR="nvim"
+export VISUAL="$EDITOR"
+
+# Pager
+export PAGER="less"
+export LESS="-F -X"
+
+# XDG directories
+export XDG_STATE_HOME="$HOME/.local/state"
+export XDG_DATA_HOME="$HOME/.local/share"
+export XDG_CACHE_HOME="$HOME/.cache"
+export XDG_CONFIG_HOME="$HOME/.config"

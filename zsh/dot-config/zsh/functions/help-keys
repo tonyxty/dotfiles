@@ -1,0 +1,4 @@
+local zdir="${ZDOTDIR:-${XDG_CONFIG_HOME:-$HOME/.config}/zsh}"
+grep -hE '^[[:space:]]*bindkey[[:space:]]+.*#' "$zdir"/*keys*.zsh(N) \
+  | sed -E "s/^[[:space:]]*bindkey[[:space:]]+['\"]([^'\"]+)['\"][[:space:]]+[^#]+#[[:space:]]*/\1  ->  /" \
+  | grep -i "${1:-.}"

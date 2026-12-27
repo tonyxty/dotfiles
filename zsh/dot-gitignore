@@ -1,0 +1,9 @@
+# Local configuration (machine-specific)
+local.zsh
+
+# Cache files
+zcompdump*
+zcompcache*
+
+# Temporary files
+*.tmp
